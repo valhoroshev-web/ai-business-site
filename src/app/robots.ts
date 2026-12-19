@@ -5,9 +5,12 @@ export default function robots(): MetadataRoute.Robots {
   const site = (process.env.NEXT_PUBLIC_SITE_URL || "https://ai-profi.pro").replace(/\/$/, "");
 
   return {
-    rules: ready
-      ? { userAgent: "*", allow: "/", disallow: ["/api/", "/signin", "/signup", "/blog-details", "/blog-sidebar", "/error"] }
-      : { userAgent: "*", disallow: "/" },
+    // Робот должен прочитать noindex в HTML и X-Robots-Tag даже при отключённой индексации.
+    rules: {
+      userAgent: "*",
+      allow: ready ? "/" : undefined,
+      disallow: ["/api/", "/signin", "/signup", "/blog-details", "/blog-sidebar", "/error"],
+    },
     sitemap: ready ? site + "/sitemap.xml" : undefined,
   };
 }
